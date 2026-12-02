@@ -32,23 +32,56 @@ season, expansion and class at the same time.
 
 ## Examples
 
+- Search and verify — find canon and check a line:
+
 ```bash
-python3 db/query.py stats
 python3 db/query.py search "Crota" --limit 5
 python3 db/query.py search "hive sword logic" --limit 10
 python3 db/query.py search "witness" --entity "The Witness" --limit 5
-python3 db/query.py entity "Savathûn"
-python3 db/query.py character "Eris Morn" --limit 20
-# rows carry source_tier; the header says "caption lines" or
-# "transcript + caption lines" when the page includes game-caption rows
-python3 db/query.py item bad-juju
-python3 db/query.py find-item "Bad Juju"
-python3 db/query.py transcript "Contact - Io" --speaker "Drifter" --limit 20
+```
+
+- Lore — books, records and seals:
+
+```bash
 python3 db/query.py book "Crota"
 python3 db/query.py record "Remembrance"
+```
+
+- Items:
+
+```bash
+python3 db/query.py item bad-juju
+python3 db/query.py find-item "Bad Juju"
+```
+
+- Transcripts — dialogue lines, optionally filtered by speaker:
+
+```bash
+python3 db/query.py transcript "Contact - Io" --speaker "Drifter" --limit 20
+python3 db/query.py character "Eris Morn" --limit 20
+```
+
+Transcript rows carry `source_tier`; the header says "caption lines" or
+"transcript + caption lines" when the page includes game-caption rows.
+
+- Discovery — activities, events and coverage:
+
+```bash
 python3 db/query.py activity salvations-edge
 python3 db/query.py event festival-of-the-lost
 python3 db/query.py coverage
+```
+
+- Entity web:
+
+```bash
+python3 db/query.py entity "Savathûn"
+```
+
+- Meta:
+
+```bash
+python3 db/query.py stats
 ```
 
 ## Quote safety

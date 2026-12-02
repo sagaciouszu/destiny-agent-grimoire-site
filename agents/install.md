@@ -21,24 +21,30 @@ folder.</p>
   <div class="choice">
     <h3 class="choice-label"><svg class="choice-icon choice-logo" viewBox="0 0 24 36" aria-hidden="true" focusable="false"><path fill="currentColor" opacity="0.55" d="M18 30H6V18H18V30Z"/><path fill="currentColor" d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z"/></svg>OpenCode: install all characters</h3>
     <p class="muted choice-desc">One command copies the characters and their read-only helper copies into OpenCode.</p>
-    <pre><code>git clone https://github.com/sagaciouszu/destiny-agent-grimoire.git
-cd destiny-agent-grimoire
-bash scripts/sync-live-agents.sh</code></pre>
+    {% highlight "bash" %}
+    git clone https://github.com/sagaciouszu/destiny-agent-grimoire.git
+    cd destiny-agent-grimoire
+    bash scripts/sync-live-agents.sh
+    {% endhighlight %}
     <p class="muted">Restart OpenCode, then pick a character.</p>
   </div>
   <div class="choice">
     <h3 class="choice-label"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7c0-2 2-3 5-3s5 1 5 3M7 17c0 2 2 3 5 3s5-1 5-3M4 12h16"/></svg></span>OpenClaw: one workspace per character</h3>
     <p class="muted choice-desc">One workspace per character, plus the shared list.</p>
-    <pre><code>git clone https://github.com/sagaciouszu/destiny-agent-grimoire.git
-cd destiny-agent-grimoire
-bash scripts/sync-live-agents.sh --openclaw</code></pre>
+    {% highlight "bash" %}
+    git clone https://github.com/sagaciouszu/destiny-agent-grimoire.git
+    cd destiny-agent-grimoire
+    bash scripts/sync-live-agents.sh --openclaw
+    {% endhighlight %}
   </div>
   <div class="choice">
     <h3 class="choice-label"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3a3 3 0 0 1 0 6v3H9v-3a3 3 0 0 1 0-6V3z"/></svg></span>Anything else: one character, one folder</h3>
     <p class="muted choice-desc">A character in its own folder, for any app that can read an instructions file.</p>
-    <pre><code>git clone https://github.com/sagaciouszu/destiny-agent-drifter.git
-cd destiny-agent-drifter
-./setup.sh</code></pre>
+    {% highlight "bash" %}
+    git clone https://github.com/sagaciouszu/destiny-agent-drifter.git
+    cd destiny-agent-drifter
+    ./setup.sh
+    {% endhighlight %}
     <p class="muted">Swap in another character&#39;s project name for a different character. Point your app at the instructions file, <code>AGENTS.md</code>.</p>
   </div>
 </div>
@@ -115,8 +121,10 @@ agent; otherwise pick the agent directly. New agents also need provider
 credentials in their own auth store, or a shared store they are allowed to
 inherit from.</p>
 
-<pre><code>openclaw agents list
-openclaw agents list --bindings</code></pre>
+```bash
+openclaw agents list
+openclaw agents list --bindings
+```
 
 <h4>What is shared, and what is not</h4>
 
@@ -147,13 +155,17 @@ still does not replace checking a quote.</p>
 <p>Each persona repository owns its own tests. Run the main audit from the
 repository root:</p>
 
-<pre><code>bash tests/master-audit.sh</code></pre>
+```bash
+bash tests/master-audit.sh
+```
 
 <p>It checks voice, quotes, module coverage, the conversation path, golden
 snapshots and the shared structure checks. To test a fresh clone the same way CI
 does:</p>
 
-<pre><code>bash lore/tests/onboarding-smoke.sh</code></pre>
+```bash
+bash lore/tests/onboarding-smoke.sh
+```
 
 </details>
 

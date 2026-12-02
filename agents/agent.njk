@@ -91,9 +91,11 @@ canon quotes. <a href="{{ '/' | url }}#tapes">Random picks live on the home page
 first line downloads the project, the second enters its folder, and the third
 connects the library:</p>
 
-<pre><code>git clone {{ agent.repo }}.git
+{% highlight "bash" %}
+git clone {{ agent.repo }}.git
 cd {{ agent.repoName }}
-./setup.sh</code></pre>
+./setup.sh
+{% endhighlight %}
 
 <p>To set it up without questions, run <code>BOOTSTRAP=1 ./setup.sh</code>. If you
 use OpenCode or OpenClaw, the
@@ -117,7 +119,9 @@ getting write access to this one's files.</p>
 
 <h3 id="checks">The audit <a class="heading-anchor" href="#checks" aria-label="Permalink to The audit">#</a></h3>
 
-<pre><code>bash tests/master-audit.sh</code></pre>
+{% highlight "bash" %}
+bash tests/master-audit.sh
+{% endhighlight %}
 
 <p>{{ agent.audit.passed }}/{{ agent.audit.total }} suites pass on the current
 release. The audit checks voice, quotes, module coverage, the conversation path

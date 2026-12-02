@@ -109,7 +109,9 @@ both get it.
 canon, and exits non-zero when the line is not there. Exact mode wants a whole
 canonical row, not a fragment.
 
-<pre><code>python3 db/query.py verify "Absolutely not." --speaker "Eris Morn" --exact</code></pre>
+```bash
+python3 db/query.py verify "Absolutely not." --speaker "Eris Morn" --exact
+```
 
 That is the check to run before putting words in a character's mouth.
 

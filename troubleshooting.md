@@ -77,8 +77,10 @@ library.
 The library file is not included with the project. Download it from the releases
 page or build it:
 
-<pre><code>curl -fsSL https://github.com/sagaciouszu/destiny-agent-grimoire/releases/latest/download/grimoire.db -o db/grimoire.db
-python3 db/migrate.py</code></pre>
+```bash
+curl -fsSL https://github.com/sagaciouszu/destiny-agent-grimoire/releases/latest/download/grimoire.db -o db/grimoire.db
+python3 db/migrate.py
+```
 
 Do one or the other. If an earlier download left a partial file, delete
 `db/grimoire.db` first.
@@ -90,7 +92,9 @@ Do one or the other. If an earlier download left a partial file, delete
 
 Check what you have:
 
-<pre><code>python3 --version</code></pre>
+```bash
+python3 --version
+```
 
 The search tool needs Python 3.8 or newer. On Debian or Ubuntu, `sudo apt install python3`
 is usually enough. On macOS, use the python.org installer or Homebrew. On
@@ -108,11 +112,13 @@ run the commands with the newer Python explicitly, for example `python3.12 db/qu
 The download was cut short or changed on the way. Delete it and try again; do not
 open or migrate a file that failed the check.
 
-<pre><code>rm -f db/grimoire.db
+```bash
+rm -f db/grimoire.db
 curl -fsSL https://github.com/sagaciouszu/destiny-agent-grimoire/releases/latest/download/grimoire.db -o grimoire.db
 curl -fsSL https://github.com/sagaciouszu/destiny-agent-grimoire/releases/latest/download/SHA256SUMS -o SHA256SUMS
 grep '  grimoire.db$' SHA256SUMS | sha256sum -c -
-mv grimoire.db db/grimoire.db</code></pre>
+mv grimoire.db db/grimoire.db
+```
 
 If it keeps failing, check your connection or proxy before assuming the release
 is wrong.
@@ -125,7 +131,9 @@ is wrong.
 A character project expects `lore/` to point at a Grimoire folder, or to be a
 copy of it. If the link was moved or the folder renamed, recreate it:
 
-<pre><code>./setup.sh /path/to/destiny-agent-grimoire</code></pre>
+```bash
+./setup.sh /path/to/destiny-agent-grimoire
+```
 
 `setup.sh` removes a broken link and makes a new one. Keep the Grimoire outside
 the OpenCode agents folder; inside it, every lore file would be picked up as an
@@ -138,8 +146,10 @@ agent.
 
 Run the sync again and look at what landed:
 
-<pre><code>cd destiny-agent-grimoire
-bash scripts/sync-live-agents.sh</code></pre>
+```bash
+cd destiny-agent-grimoire
+bash scripts/sync-live-agents.sh
+```
 
 You should see one `<id>.md` and one `<id>-consult.md` per character in
 `~/.config/opencode/agents/`. The companion files should be inert, and the
@@ -158,14 +168,18 @@ OpenCode treats every Markdown file under `agents/` as a character, including
 files inside a linked folder. A Grimoire link inside that folder makes every lore
 card look like a character.
 
-<pre><code>ls -la ~/.config/opencode/agents</code></pre>
+```bash
+ls -la ~/.config/opencode/agents
+```
 
 If `lore` appears there, move it outside. Remove the shortcut if it is a link;
 move the folder if it is a real folder:
 
-<pre><code>rm ~/.config/opencode/agents/lore
+```bash
+rm ~/.config/opencode/agents/lore
 # or, when it is a real folder:
-mv ~/.config/opencode/agents/lore ~/.config/opencode/lore</code></pre>
+mv ~/.config/opencode/agents/lore ~/.config/opencode/lore
+```
 
 Then run the sync again and reload OpenCode. The sync also removes stray `lore`
 links and marks companion notes as inactive.
@@ -189,11 +203,15 @@ pass the question on. That is expected, not a bug.
 
 Install the connector, then register the path it prints. In the Grimoire folder:
 
-<pre><code>bash mcp-server/install.sh</code></pre>
+```bash
+bash mcp-server/install.sh
+```
 
 From a character project, the same installer is under `lore/`:
 
-<pre><code>bash lore/mcp-server/install.sh</code></pre>
+```bash
+bash lore/mcp-server/install.sh
+```
 
 Your app should start `mcp-server/run.sh` (or `lore/mcp-server/run.sh` from a
 character project), not `server.py`. Use the full path if the app does not start
@@ -218,7 +236,9 @@ Most of these are setup problems, not library problems.
 
 You can test the connector by hand from the main project folder:
 
-<pre><code>mcp-server/.venv/bin/python tests/mcp-test.py</code></pre>
+```bash
+mcp-server/.venv/bin/python tests/mcp-test.py
+```
 
 </details>
 

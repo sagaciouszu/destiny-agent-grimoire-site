@@ -31,7 +31,9 @@ local helper.
 
 In the Grimoire folder:
 
-<pre><code>bash mcp-server/install.sh</code></pre>
+```bash
+bash mcp-server/install.sh
+```
 
 The installer creates a small local setup and prints a configuration block to
 paste into your app. Restart the app after you add it. If your app asks for a
@@ -62,7 +64,8 @@ use the search or quote-checking tool directly.
 
 A typical local configuration looks like this:
 
-<pre><code>{
+```json
+{
   "mcp": {
     "servers": {
       "grimoire": {
@@ -71,7 +74,8 @@ A typical local configuration looks like this:
       }
     }
   }
-}</code></pre>
+}
+```
 
 The exact shape depends on your client. If it only accepts remote servers, put a
 local bridge in front of the stdio process.

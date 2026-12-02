@@ -639,6 +639,68 @@ pre:hover .copy-button,
   border-color: var(--gold-dim);
 }
 
+/* Syntax-highlight token palette.
+   Prism tokens rendered by @11ty/eleventy-plugin-syntaxhighlight.
+   Colors are drawn from the theme tokens (--gold-bright / --accent /
+   --heading / --muted / --code-text) so every token keeps WCAG AA
+   contrast (>= 4.5:1) on the near-black code backgrounds of the
+   dark, crucible and gambit themes. The bright tints are used for
+   keywords/numbers/classes because the raw --gold token fails
+   contrast for small text. */
+
+.token {
+  color: var(--code-text);
+}
+
+.token.keyword,
+.token.boolean,
+.token.number,
+.token.class-name,
+.token.tag,
+.token.selector,
+.token.important {
+  color: var(--gold-bright);
+}
+
+.token.string,
+.token.property,
+.token.attr-name,
+.token.entity,
+.token.url {
+  color: color-mix(in srgb, var(--accent) 88%, var(--code-text));
+}
+
+.token.comment {
+  color: color-mix(in srgb, var(--muted) 58%, var(--code-text));
+}
+
+.token.function {
+  color: color-mix(in srgb, var(--heading) 78%, var(--accent));
+}
+
+.token.operator,
+.token.variable,
+.token.attr-value,
+.token.regex {
+  color: var(--code-text);
+}
+
+.token.punctuation {
+  color: var(--muted);
+}
+
+.token.important {
+  font-weight: 700;
+}
+
+.token.bold {
+  font-weight: 700;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
 /* Collapsible sections */
 
 .section {

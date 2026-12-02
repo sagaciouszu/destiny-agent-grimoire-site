@@ -12,11 +12,13 @@ permalink: /personas/platforms/
 The setup script knows where these apps keep their files. It adds the
 characters, the read-only helper copies and the shared list.
 
-<pre><code># OpenCode
+```bash
+# OpenCode
 bash scripts/sync-live-agents.sh
 
 # OpenClaw
-bash scripts/sync-live-agents.sh --openclaw</code></pre>
+bash scripts/sync-live-agents.sh --openclaw
+```
 
 <p>Run these from the Grimoire folder. The full walkthrough, including what gets
 written where, is on <a href="{{ '/personas/install/' | url }}">Install the characters</a>.</p>
