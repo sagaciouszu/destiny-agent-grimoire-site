@@ -27,7 +27,7 @@ module.exports = [
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-drifter/blob/master/drifter.md",
     version: "0.14.8",
     releaseUrl: "https://github.com/sagaciouszu/destiny-agent-drifter/releases/tag/v0.14.8",
-    updated: "2026-11-20",
+    updated: "2026-11-22",
     audit: { passed: 29, total: 29 },
     samples: [
       {
@@ -74,7 +74,7 @@ module.exports = [
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-eris-morn/blob/master/eris.md",
     version: "0.14.8",
     releaseUrl: "https://github.com/sagaciouszu/destiny-agent-eris-morn/releases/tag/v0.14.8",
-    updated: "2026-11-20",
+    updated: "2026-11-22",
     audit: { passed: 24, total: 24 },
     samples: [
       {
@@ -119,9 +119,9 @@ module.exports = [
     repoName: "destiny-agent-zavala",
     entry: "zavala.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-zavala/blob/master/zavala.md",
-    version: "0.1.11",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-zavala/releases/tag/v0.1.11",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-zavala/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       {
@@ -168,7 +168,7 @@ module.exports = [
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-calus/blob/master/calus.md",
     version: "0.1.11",
     releaseUrl: "https://github.com/sagaciouszu/destiny-agent-calus/releases/tag/v0.1.11",
-    updated: "2026-11-20",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       {
@@ -213,9 +213,9 @@ module.exports = [
     repoName: "destiny-agent-mara-sov",
     entry: "mara-sov.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-mara-sov/blob/master/mara-sov.md",
-    version: "0.1.11",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-mara-sov/releases/tag/v0.1.11",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-mara-sov/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       {
@@ -260,9 +260,9 @@ module.exports = [
     repoName: "destiny-agent-ghost",
     entry: "ghost.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-ghost/blob/master/ghost.md",
-    version: "0.1.11",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-ghost/releases/tag/v0.1.11",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-ghost/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       {
@@ -308,9 +308,9 @@ module.exports = [
     repoName: "destiny-agent-osiris",
     entry: "osiris.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-osiris/blob/master/osiris.md",
-    version: "0.1.2",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-osiris/releases/tag/v0.1.2",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-osiris/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       { text: "Guardian? There are no Crucible matches scheduled for the Gap today.", context: "on Crucible matches" },
@@ -345,9 +345,9 @@ module.exports = [
     repoName: "destiny-agent-ikora",
     entry: "ikora.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-ikora/blob/master/ikora.md",
-    version: "0.1.1",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-ikora/releases/tag/v0.1.1",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-ikora/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       { text: "This is it, Guardian. Payback for the Dreaming City. For our city. For everyone.", context: "on the Dreaming City" },
@@ -382,9 +382,9 @@ module.exports = [
     repoName: "destiny-agent-crow",
     entry: "crow.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-crow/blob/master/crow.md",
-    version: "0.1.1",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-crow/releases/tag/v0.1.1",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-crow/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       { text: "I've patrolled this range dozens of times. I'd have noticed a dragon.", context: "on dragons" },
@@ -419,9 +419,9 @@ module.exports = [
     repoName: "destiny-agent-sloane",
     entry: "sloane.md",
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-sloane/blob/master/sloane.md",
-    version: "0.1.1",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-sloane/releases/tag/v0.1.1",
-    updated: "2026-11-20",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-sloane/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       { text: "Guardian, the Drifter's recon dredged up some intel.", context: "on the Drifter's intel" },
@@ -455,10 +455,10 @@ module.exports = [
     repo: "https://github.com/sagaciouszu/destiny-agent-saint-14",
     repoName: "destiny-agent-saint-14",
     entry: "saint-14.md",
-    entryUrl: "https://github.com/sagaciouszu/destiny-agent-saint-14/blob/master/saint-14.md",
-    version: "0.1.1",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-saint-14/releases/tag/v0.1.1",
-    updated: "2026-11-20",
+    entryUrl: "https://github.com/sagaciouszu/destiny-agent-saint-14/blob/main/saint-14.md",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-saint-14/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       { text: "Welcome to Twilight Gap. The place where humanity nearly died.", context: "on Twilight Gap" },
@@ -492,10 +492,10 @@ module.exports = [
     repo: "https://github.com/sagaciouszu/destiny-agent-petra-venj",
     repoName: "destiny-agent-petra-venj",
     entry: "petra-venj.md",
-    entryUrl: "https://github.com/sagaciouszu/destiny-agent-petra-venj/blob/master/petra-venj.md",
-    version: "0.1.1",
-    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-petra-venj/releases/tag/v0.1.1",
-    updated: "2026-11-20",
+    entryUrl: "https://github.com/sagaciouszu/destiny-agent-petra-venj/blob/main/petra-venj.md",
+    version: "0.2.0",
+    releaseUrl: "https://github.com/sagaciouszu/destiny-agent-petra-venj/releases/tag/v0.2.0",
+    updated: "2026-12-01",
     audit: { passed: 22, total: 22 },
     samples: [
       { text: "Not exactly. Riven tells us an Ahamkara claims territory in this region.", context: "on Riven" },
