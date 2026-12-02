@@ -4,6 +4,11 @@ const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
+const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const pluginRss = require("@11ty/eleventy-plugin-rss").default;
+const pluginToc = require("eleventy-plugin-toc");
+const pluginSeo = require("eleventy-plugin-seo").configFunction;
+const Image = require("@11ty/eleventy-img");
 
 const PATH_PREFIX = "/destiny-agent-grimoire-site/";
 
@@ -19,10 +24,73 @@ try {
 }
 
 module.exports = function (eleventyConfig) {
+  // Plugins ----------------------------------------------------------------
+  eleventyConfig.addPlugin(syntaxHighlight);
+  // The RSS plugin auto-enables Eleventy's HtmlBasePlugin, which rewrites
+  // root-relative href/src in output HTML by prepending pathPrefix. This site
+  // already prefixes URLs manually via the `| url` filter, so that transform
+  // would double-prefix (e.g. /destiny-agent-grimoire-site/destiny-agent-grimoire-site/
+  // assets/site.css) and 404 the stylesheet. baseHref "/" disables the global
+  // rewrite transform while leaving the feed's absolute-url filters intact.
+  eleventyConfig.addPlugin(pluginRss, {
+    htmlBasePluginOptions: { baseHref: "/" },
+  });
+  eleventyConfig.addPlugin(pluginToc, {
+    tags: ["h2", "h3"],
+    wrapper: "nav",
+    wrapperClass: "toc",
+  });
+  eleventyConfig.addPlugin(pluginSeo, {
+    title: "Destiny Agent Grimoire",
+    description: "Lore archive, install guides, agent roster, and troubleshooting for the Destiny universe.",
+    url: "https://sagaciouszu.github.io/destiny-agent-grimoire-site/",
+    author: "sagaciouszu",
+    image: "/assets/social.png",
+    twitterHandle: "@sagaciouszu",
+  });
+
+  // eleventy-img shortcode -------------------------------------------------
+  async function imageShortcode(src, alt, sizes = "100vw", widths = [400, 800, 1280], formats = ["avif", "webp", "jpeg"]) {
+    if (!src.startsWith("/") && !src.startsWith("http")) {
+      src = "/" + src;
+    }
+    const metadata = await Image(src, {
+      widths,
+      formats,
+      outputDir: "./_site/assets/img/",
+      urlPath: "/assets/img/",
+      filenameFormat: function (id, src, width, format, options) {
+        const ext = path.extname(src);
+        const name = path.basename(src, ext);
+        return `${name}-${width}w.${format}`;
+      },
+    });
+    const lowsrc = metadata.jpeg?.[0] || metadata.webp?.[0] || metadata.avif?.[0];
+    const highsrc = metadata.jpeg?.slice(-1)[0] || metadata.webp?.slice(-1)[0] || metadata.avif?.slice(-1)[0];
+
+    const sourceAvif = metadata.avif?.map(entry => `<source type="image/avif" srcset="${entry.url}" sizes="${sizes}">`).join("\n") || "";
+    const sourceWebp = metadata.webp?.map(entry => `<source type="image/webp" srcset="${entry.url}" sizes="${sizes}">`).join("\n") || "";
+    const sourceJpeg = metadata.jpeg?.map(entry => `<source type="image/jpeg" srcset="${entry.url}" sizes="${sizes}">`).join("\n") || "";
+
+    return `<picture>
+  ${sourceAvif}
+  ${sourceWebp}
+  ${sourceJpeg}
+  <img src="${lowsrc.url}" width="${lowsrc.width}" height="${lowsrc.height}" alt="${alt}" loading="lazy" decoding="async">
+</picture>`;
+  }
+  eleventyConfig.addNunjucksAsyncShortcode("image", imageShortcode);
+  eleventyConfig.addJavaScriptFunction("image", imageShortcode);
+
+  // Passthrough copies -----------------------------------------------------
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("_redirects");
 
+  // Filters ----------------------------------------------------------------
   eleventyConfig.addFilter("split", (value, separator) => String(value).split(separator));
+
+  // Strip a trailing slash so feed URLs never double up (site.url ends in "/").
+  eleventyConfig.addFilter("base", (value) => String(value).replace(/\/+$/, ""));
 
   eleventyConfig.addFilter("commas", (value) =>
     Number(value).toLocaleString("en-US"),
@@ -93,6 +161,7 @@ module.exports = function (eleventyConfig) {
     }
   });
 
+  // Markdown ---------------------------------------------------------------
   const md = markdownIt({ html: true, linkify: true }).use(markdownItAnchor, {
     slugify: (value) => value
       .trim()
@@ -111,13 +180,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.setLibrary("md", md);
 
-  // --- Wiki -------------------------------------------------------------
-  // wiki-src/*.md are byte-identical copies of the grimoire's docs/wiki/
-  // (scripts/sync-wiki.py), so they carry no frontmatter: layout, title and
-  // permalink ride in the sibling <Name>.11tydata.json files the same script
-  // writes. Book order, prev/next and the sidebar come from
-  // _data/wiki-nav.json. Relative `.md` links are rewritten here, at render
-  // time, so the stored copies stay byte-comparable for the freshness gate.
+  // Wiki -------------------------------------------------------------------
   eleventyConfig.addGlobalData("wikiNav", wikiNav);
 
   const wikiTargets = new Map(
@@ -132,8 +195,6 @@ module.exports = function (eleventyConfig) {
     const hrefIndex = token.attrIndex("href");
     if (hrefIndex >= 0 && isWikiTemplate(env)) {
       const href = token.attrs[hrefIndex][1];
-      // Only intra-wiki links: "Getting-Started.md", "./Skills.md#registry".
-      // Absolute URLs, site-absolute paths and bare anchors pass through.
       const match = href.match(/^\.?\/?([^/]+\.md)(#.*)?$/i);
       if (match && !/^[a-z][a-z0-9+.-]*:/i.test(href) && !href.startsWith("/")) {
         const target = wikiTargets.get(match[1].toLowerCase());
@@ -149,10 +210,18 @@ module.exports = function (eleventyConfig) {
     return self.renderToken(tokens, idx, options);
   };
 
-  // Position in the book, for prev/next links.
   eleventyConfig.addFilter("wikiIndex", (nav, url) =>
     Array.isArray(nav) ? nav.findIndex((entry) => entry.permalink === url) : -1,
   );
+
+  // Collections for RSS ----------------------------------------------------
+  eleventyConfig.addCollection("wiki", function () {
+    return wikiNav.map(entry => ({
+      url: entry.permalink,
+      title: entry.title,
+      date: new Date(),
+    }));
+  });
 
   return {
     dir: {

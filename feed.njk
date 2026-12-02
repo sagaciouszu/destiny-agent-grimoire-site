@@ -1,0 +1,25 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url | base }}/feed.xml" rel="self"/>
+  <link href="{{ site.url | base }}/"/>
+  <updated>2026-12-01T00:00:00Z</updated>
+  <id>{{ site.url | base }}/</id>
+  <author>
+    <name>{{ site.author }}</name>
+  </author>
+{%- for entry in wikiNav | reverse -%}
+  <entry>
+    <title>{{ entry.title }}</title>
+    <link href="{{ site.url | base }}{{ entry.permalink }}"/>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <id>{{ site.url | base }}{{ entry.permalink }}</id>
+    <summary>Wiki page: {{ entry.title }}</summary>
+  </entry>
+{%- endfor -%}
+</feed>

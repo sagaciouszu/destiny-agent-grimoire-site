@@ -38,6 +38,14 @@ layout: default
       {% endif %}
     </nav>
 
+    {% set tocHtml = content | toc %}
+    {% if tocHtml | trim | length > 0 %}
+    <details class="wiki-toc">
+      <summary>On this page</summary>
+      {{ tocHtml | safe }}
+    </details>
+    {% endif %}
+
     <div class="wiki-body lore">
       {{ content | safe }}
     </div>

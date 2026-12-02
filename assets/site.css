@@ -1298,6 +1298,48 @@ pre:hover .copy-button,
 
 @media (max-width: 600px) {
   .toc ul { columns: 1; }
+  .toc ol { columns: 1; }
+}
+
+/* Wiki table of contents (eleventy-plugin-toc) */
+
+.wiki-toc {
+  margin: 1.2rem 0 1.6rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold-bright);
+}
+
+.wiki-toc summary {
+  cursor: pointer;
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wiki-toc .toc {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  border-left: 0;
+}
+
+.wiki-toc .toc ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  columns: 1;
+}
+
+.wiki-toc .toc ol li {
+  margin: 0 0 0.3rem;
+  break-inside: avoid;
+}
+
+@media (min-width: 700px) {
+  .wiki-toc .toc ol { columns: 2; column-gap: 2rem; }
 }
 
 
