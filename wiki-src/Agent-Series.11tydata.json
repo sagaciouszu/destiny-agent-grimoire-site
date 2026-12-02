@@ -1,0 +1,7 @@
+{
+  "layout": "wiki",
+  "section": "wiki",
+  "title": "Agent Series",
+  "description": "series/agents.json is the only source of truth. It holds the agent id, display name, source repository, entry file, summary and consult scope. \u2014 Wiki",
+  "permalink": "/wiki/agent-series/"
+}

@@ -2397,3 +2397,162 @@ b {
     background: #0a0f12;
   }
 }
+
+/* Wiki — the grimoire's docs/wiki pages rendered as a book.
+   Authored markdown arrives byte-identical (scripts/sync-wiki.py); this is the
+   only wiki-specific styling. Sidebar from _data/wiki-nav.json, prev/next from
+   the same order, typography inherited from the docs pages above. */
+
+.wiki {
+  display: grid;
+  grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3vw, 3rem);
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+  padding-block: clamp(1.8rem, 4vw, 3.2rem) clamp(2.6rem, 5vw, 4.5rem);
+}
+
+.wiki-rail {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  padding-bottom: 1.5rem;
+}
+
+.wiki-index .kicker {
+  padding-bottom: 0.55rem;
+  border-bottom: var(--rule-hair) solid var(--line);
+  margin-bottom: 0.75rem;
+}
+
+.wiki-index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wiki-index-list li {
+  border-left: 2px solid transparent;
+}
+
+.wiki-index-list a {
+  display: block;
+  padding: 0.5rem 0.7rem 0.5rem 0.85rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color var(--dur-micro) var(--ease-out),
+    background var(--dur-micro) var(--ease-out);
+}
+
+.wiki-index-list a:hover {
+  color: var(--gold-bright);
+  background: var(--surface);
+}
+
+.wiki-index-list [aria-current="page"] {
+  color: var(--gold-bright);
+  background: var(--surface);
+}
+
+.wiki-index-list li:has([aria-current="page"]) {
+  border-left-color: var(--gold);
+}
+
+.wiki-entry {
+  min-width: 0;
+}
+
+.wiki-entry-head {
+  padding-bottom: 1.1rem;
+  border-bottom: var(--rule-hair) solid var(--line);
+  margin-bottom: 1.9rem;
+}
+
+.wiki-body {
+  width: 100%;
+  max-width: 54rem;
+  margin-inline: 0;
+}
+
+.wiki-body > h1:first-child {
+  margin-top: 0;
+}
+
+.wiki-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: var(--rule-hair) solid var(--line);
+}
+
+.wiki-pager-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.wiki-pager-item-next {
+  text-align: right;
+}
+
+.wiki-pager-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.wiki-pager-item a {
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wiki-pager-item a:hover {
+  text-decoration: underline;
+}
+
+.wiki-pager-none {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .wiki {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .wiki-index-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.15rem;
+  }
+
+  .wiki-index {
+    padding-bottom: 1.2rem;
+    border-bottom: var(--rule-hair) solid var(--line);
+  }
+
+  .wiki-index-list [aria-current="page"] {
+    color: var(--gold-bright);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiki-index-list a {
+    transition: none;
+  }
+}

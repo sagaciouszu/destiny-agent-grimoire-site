@@ -1,0 +1,7 @@
+{
+  "layout": "wiki",
+  "section": "wiki",
+  "title": "Getting Started",
+  "description": "The query CLI uses the Python standard library only. No API keys or network access are required at runtime. \u2014 Wiki",
+  "permalink": "/wiki/getting-started/"
+}

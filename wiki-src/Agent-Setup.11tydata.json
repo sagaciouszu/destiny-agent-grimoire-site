@@ -1,0 +1,7 @@
+{
+  "layout": "wiki",
+  "section": "wiki",
+  "title": "Agent Setup",
+  "description": "The primary agent file is active. Other Markdown files in the workspace are marked disabled: true so only the intended entry point loads. \u2014 Wiki",
+  "permalink": "/wiki/agent-setup/"
+}

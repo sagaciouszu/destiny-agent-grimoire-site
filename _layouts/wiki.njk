@@ -1,0 +1,64 @@
+---
+layout: default
+---
+
+{# Wiki book page. The markdown arrives byte-identical from the grimoire
+   (scripts/sync-wiki.py); the sidebar, breadcrumbs and prev/next all come from
+   _data/wiki-nav.json, so no page carries ordering metadata of its own. #}
+
+{% set index = wikiNav | wikiIndex(page.url) %}
+{% set current = wikiNav[index] %}
+{% set previous = wikiNav[index - 1] if index > 0 %}
+{% set following = wikiNav[index + 1] if index >= 0 and index + 1 < wikiNav | length %}
+
+<div class="wiki">
+  <aside class="wiki-rail">
+    <nav class="wiki-index" aria-labelledby="wiki-index-title">
+      <p class="kicker" id="wiki-index-title">Wiki</p>
+      <ul class="wiki-index-list">
+        {% for entry in wikiNav %}
+        <li>
+          <a href="{{ entry.permalink | url }}"{% if index == loop.index0 %} aria-current="page"{% endif %}>{{ entry.title }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </aside>
+
+  <article class="wiki-entry">
+    <nav class="kicker breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | url }}">Home</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      {% if index == 0 %}
+      <span aria-current="page">Wiki</span>
+      {% else %}
+      <a href="{{ '/wiki/' | url }}">Wiki</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ current.title if current else title }}</span>
+      {% endif %}
+    </nav>
+
+    <div class="wiki-body lore">
+      {{ content | safe }}
+    </div>
+
+    <nav class="wiki-pager" aria-label="Book pagination">
+      <div class="wiki-pager-item">
+        <span class="wiki-pager-label">Previous</span>
+        {% if previous %}
+        <a href="{{ previous.permalink | url }}" rel="prev">{{ previous.title }}</a>
+        {% else %}
+        <span class="wiki-pager-none">Start of the wiki</span>
+        {% endif %}
+      </div>
+      <div class="wiki-pager-item wiki-pager-item-next">
+        <span class="wiki-pager-label">Next</span>
+        {% if following %}
+        <a href="{{ following.permalink | url }}" rel="next">{{ following.title }}</a>
+        {% else %}
+        <span class="wiki-pager-none">End of the wiki</span>
+        {% endif %}
+      </div>
+    </nav>
+  </article>
+</div>

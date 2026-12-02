@@ -62,6 +62,9 @@ const pages = [
   ["Zavala", "/destiny-agent-grimoire-site/personas/zavala/"],
   ["Troubleshooting", "/destiny-agent-grimoire-site/troubleshooting/"],
   ["For Experts", "/destiny-agent-grimoire-site/troubleshooting/experts/"],
+  ["Wiki Home", "/destiny-agent-grimoire-site/wiki/"],
+  ["Wiki Getting Started", "/destiny-agent-grimoire-site/wiki/getting-started/"],
+  ["Wiki Troubleshooting", "/destiny-agent-grimoire-site/wiki/troubleshooting/"],
   ["About", "/destiny-agent-grimoire-site/about/"],
   ["404", "/destiny-agent-grimoire-site/404.html"],
 ];

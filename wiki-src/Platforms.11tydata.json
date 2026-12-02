@@ -1,0 +1,7 @@
+{
+  "layout": "wiki",
+  "section": "wiki",
+  "title": "Platform Notes",
+  "description": "The archive is portable Python plus SQLite. Platform differences are mostly package installation, config paths and directory links. \u2014 Wiki",
+  "permalink": "/wiki/platforms/"
+}

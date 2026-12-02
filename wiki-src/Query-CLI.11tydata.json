@@ -1,0 +1,7 @@
+{
+  "layout": "wiki",
+  "section": "wiki",
+  "title": "Query CLI",
+  "description": "db/query.py is the shell interface to the archive. It uses the standard library and opens the database read-only. \u2014 Wiki",
+  "permalink": "/wiki/query-cli/"
+}

@@ -37,6 +37,16 @@
         </ul>
       </details>
 
+      <details class="nav-menu"{% if section == 'wiki' %} data-active="true"{% endif %}>
+        <summary>Wiki</summary>
+        <ul class="nav-submenu">
+          <li><a href="{{ '/wiki/' | url }}"{% if page.url == '/wiki/' %} aria-current="page"{% endif %}>Wiki home</a></li>
+          <li><a href="{{ '/wiki/getting-started/' | url }}"{% if page.url == '/wiki/getting-started/' %} aria-current="page"{% endif %}>Getting Started</a></li>
+          <li><a href="{{ '/wiki/everyday-queries/' | url }}"{% if page.url == '/wiki/everyday-queries/' %} aria-current="page"{% endif %}>Everyday Queries</a></li>
+          <li><a href="{{ '/wiki/reference-commands/' | url }}"{% if page.url == '/wiki/reference-commands/' %} aria-current="page"{% endif %}>Reference Commands</a></li>
+        </ul>
+      </details>
+
       <a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <a class="nav-github" href="https://github.com/sagaciouszu/destiny-agent-grimoire" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">

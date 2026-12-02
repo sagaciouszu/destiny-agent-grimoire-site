@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "home",
+    "title": "Destiny Agent Grimoire Wiki",
+    "file": "Home.md",
+    "permalink": "/wiki/"
+  },
+  {
+    "slug": "getting-started",
+    "title": "Getting Started",
+    "file": "Getting-Started.md",
+    "permalink": "/wiki/getting-started/"
+  },
+  {
+    "slug": "quick-start",
+    "title": "Quick-Start",
+    "file": "Quick-Start.md",
+    "permalink": "/wiki/quick-start/"
+  },
+  {
+    "slug": "everyday-queries",
+    "title": "Everyday Queries",
+    "file": "Everyday-Queries.md",
+    "permalink": "/wiki/everyday-queries/"
+  },
+  {
+    "slug": "query-cli",
+    "title": "Query CLI",
+    "file": "Query-CLI.md",
+    "permalink": "/wiki/query-cli/"
+  },
+  {
+    "slug": "reference-commands",
+    "title": "Reference Commands",
+    "file": "Reference-Commands.md",
+    "permalink": "/wiki/reference-commands/"
+  },
+  {
+    "slug": "skills",
+    "title": "Skills",
+    "file": "Skills.md",
+    "permalink": "/wiki/skills/"
+  },
+  {
+    "slug": "easy",
+    "title": "Easy",
+    "file": "Easy.md",
+    "permalink": "/wiki/easy/"
+  },
+  {
+    "slug": "expert",
+    "title": "Expert",
+    "file": "Expert.md",
+    "permalink": "/wiki/expert/"
+  },
+  {
+    "slug": "mcp-server",
+    "title": "MCP Server",
+    "file": "MCP-Server.md",
+    "permalink": "/wiki/mcp-server/"
+  },
+  {
+    "slug": "agent-series",
+    "title": "Agent Series",
+    "file": "Agent-Series.md",
+    "permalink": "/wiki/agent-series/"
+  },
+  {
+    "slug": "agent-setup",
+    "title": "Agent Setup",
+    "file": "Agent-Setup.md",
+    "permalink": "/wiki/agent-setup/"
+  },
+  {
+    "slug": "platforms",
+    "title": "Platform Notes",
+    "file": "Platforms.md",
+    "permalink": "/wiki/platforms/"
+  },
+  {
+    "slug": "troubleshooting",
+    "title": "Troubleshooting",
+    "file": "Troubleshooting.md",
+    "permalink": "/wiki/troubleshooting/"
+  }
+]

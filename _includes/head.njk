@@ -1,6 +1,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title and title != site.title %}{{ title }} | {% endif %}{{ site.title }}</title>
+{% set pageTitle = "" %}
+{% if title and title != site.title %}
+  {% set pageTitle = title %}
+  {# Wiki pages are copies of the grimoire wiki, and the wiki has a
+     Troubleshooting page as does the site: qualify the wiki titles so
+     check-links.py always sees one unique <title> per page. #}
+  {% if section == "wiki" and pageTitle.indexOf("Wiki") == -1 %}
+    {% set pageTitle = pageTitle ~ " · Wiki" %}
+  {% endif %}
+{% endif %}
+<title>{% if pageTitle %}{{ pageTitle }} | {% endif %}{{ site.title }}</title>
 {% set pageDescription = description or lede or site.description %}
 <meta name="description" content="{{ pageDescription }}">
 <meta name="color-scheme" content="dark">

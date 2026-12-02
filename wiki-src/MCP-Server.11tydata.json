@@ -1,0 +1,7 @@
+{
+  "layout": "wiki",
+  "section": "wiki",
+  "title": "MCP Server",
+  "description": "The optional MCP adapter exposes the archive as typed tools over stdio. It uses the official MCP Python SDK (mcp==2.3.0) and opens SQLite read-only. \u2014 Wiki",
+  "permalink": "/wiki/mcp-server/"
+}
