@@ -306,25 +306,43 @@ a[href^="http"]:not(.nav-github) {
 
 .nav-menu > summary {
   list-style: none;
+  position: relative;
 }
 
 .nav-menu > summary::-webkit-details-marker { display: none; }
 
+/* Deliberate chevron marker, drawn from theme tokens so it stays visible and
+   on-brand in every theme. A bordered corner rotated to a chevron, replacing
+   the default disclosure triangle. The existing global reduced-motion rule
+   zeroes the transition, so this never animates under prefers-reduced-motion. */
 .nav-menu > summary::after {
-  content: " ▾";
-  font-size: 0.7em;
-  color: var(--gold-bright);
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-left: 0.55em;
+  margin-bottom: 0.12em;
+  border-right: 2px solid var(--gold-bright);
+  border-bottom: 2px solid var(--gold-bright);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.nav-menu[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-bottom: -0.08em;
 }
 
 .nav-menu[open] > summary { color: var(--heading); }
 
 .nav-submenu {
   margin: 0.35rem 0 0;
-  padding: 0.4rem;
+  padding: 0.45rem;
   list-style: none;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--line-strong);
   border-radius: 0;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.55);
   min-width: 13rem;
   max-height: calc(100vh - 5rem);
   overflow-y: auto;
@@ -332,8 +350,8 @@ a[href^="http"]:not(.nav-github) {
 
 .nav-submenu .nav-sep {
   height: 1px;
-  margin: 0.35rem 0.35rem;
-  background: var(--line);
+  margin: 0.4rem 0.55rem;
+  background: var(--line-strong);
 }
 
 .nav-submenu a {
@@ -347,8 +365,17 @@ a[href^="http"]:not(.nav-github) {
 
 .nav-submenu a:hover,
 .nav-submenu a[aria-current="page"] {
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--gold-bright);
+}
+
+/* Keyboard focus: a bright ring on the dark panels in every theme. The
+   current item already shows a gold-tinted row, so the outline stays on a
+   strong gold-bright for clear, contrast-passing focus visibility. */
+.nav-menu > summary:focus-visible,
+.nav-submenu a:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
 }
 
 @media (min-width: 900px) {
