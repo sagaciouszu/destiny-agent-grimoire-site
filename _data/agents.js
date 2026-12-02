@@ -27,7 +27,7 @@ module.exports = [
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-drifter/blob/master/drifter.md",
     version: "0.14.8",
     releaseUrl: "https://github.com/sagaciouszu/destiny-agent-drifter/releases/tag/v0.14.8",
-    updated: "2026-11-22",
+    updated: "2026-12-01",
     audit: { passed: 29, total: 29 },
     samples: [
       {
@@ -74,7 +74,7 @@ module.exports = [
     entryUrl: "https://github.com/sagaciouszu/destiny-agent-eris-morn/blob/master/eris.md",
     version: "0.14.8",
     releaseUrl: "https://github.com/sagaciouszu/destiny-agent-eris-morn/releases/tag/v0.14.8",
-    updated: "2026-11-22",
+    updated: "2026-12-01",
     audit: { passed: 24, total: 24 },
     samples: [
       {
